@@ -1,0 +1,19 @@
+<!-- @dsCard group="Ikony" height=300 subtitle="8 kategórií + ikony rozhrania" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Ikony</title></head>
+<body>
+<div class="mh-pad">
+  <div class="mh-icons" id="cats"></div>
+  <div class="mh-ui-icons" id="ui" aria-label="Ikony rozhrania"></div>
+</div>
+<script>
+  var M = window.MaliHostia;
+  document.getElementById('cats').innerHTML = M.CATEGORIES.map(function (c) {
+    return '<div class="mh-icon-tile"><span class="mh-cat-icon">' + M.icon(c.icon, 26) + '</span>' + c.label + '</div>';
+  }).join('');
+  document.getElementById('ui').innerHTML = ['check', 'pozor', 'zamok', 'srdce', 'externy', 'hladat', 'objavuj', 'zoznamy', 'profil', 'plus', 'filtre']
+    .map(function (n) { return '<span title="' + n + '">' + M.icon(n, 24) + '</span>'; }).join('');
+</script>
+</body>
+</html>

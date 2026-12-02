@@ -1,0 +1,46 @@
+/* Región, Región × vek, Kolekcia (shared landing layout). */
+.lp { padding: 12px 16px 40px; display: flex; flex-direction: column; gap: 40px; }
+.lp-sec { display: flex; flex-direction: column; gap: 18px; }
+.lp-hero { display: flex; flex-direction: column; gap: 18px; }
+.lp-crumb { display: flex; gap: 6px; align-items: center; margin: 0; font: 500 14px/20px var(--font-sans); color: var(--ink-secondary); }
+.lp-crumb a { color: inherit; }
+.lp-h1 { margin: 0; font: 560 34px/40px var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.02em; text-wrap: balance; }
+.lp-ul { position: relative; display: inline-block; }
+.lp-ul svg { position: absolute; left: -2%; bottom: -8px; width: 104%; height: 14px; overflow: visible; }
+.lp-ul path { fill: none; stroke: var(--marhula); stroke-width: 3; stroke-linecap: round; }
+.lp-ages { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-ages .mh-age { text-decoration: none; }
+.lp-ph { position: relative; overflow: hidden; border-radius: 24px; background: var(--sunken); }
+.lp-photo { height: 220px; margin: 4px -16px 0; border-radius: 0; }
+.lp-hrow { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: stretch; padding: 10px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.lp-hrow:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.lp-hrow .lp-ph { border-radius: 16px; min-height: 112px; }
+.lp-hrow-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 2px 4px 2px 0; }
+.lp-hrow-t { margin: 0; font: 560 19px/24px var(--font-display); font-variation-settings: "opsz" 24; letter-spacing: -.01em; }
+.lp-rank { font: 560 15px/1 var(--font-display); color: var(--marhula-ink); }
+.lp-duo { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.lp-score { display: inline-flex; align-items: baseline; gap: 6px; }
+.lp-score b { font: 700 24px/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.lp-bandchip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 9999px; background: var(--band-soft); font: 600 13px/1 var(--font-sans); color: var(--ink); white-space: nowrap; }
+.lp-bandchip i { display: block; width: 14px; height: 4px; border-radius: 2px; background: var(--band); transform: rotate(-4deg); }
+.lp-list { display: flex; flex-direction: column; gap: 12px; }
+.lp-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-more a { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 15px/1 var(--font-sans); text-decoration: none; }
+.lp-more a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.lp-aside { padding: 20px; border-radius: 28px; background: var(--sunken); }
+.lp-criteria { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-criteria li { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 9999px; background: var(--smrek-soft); font: 600 14px/1 var(--font-sans); color: var(--ink); }
+.lp-criteria .mh-icon { color: var(--smrek); }
+
+@media (min-width: 1024px) {
+  .lp { width: min(1280px, calc(100% - 64px)); margin: 0 auto; padding: 42px 0 24px; gap: 88px; }
+  .lp-hero { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 64px; align-items: center; }
+  .lp-hero-copy { display: flex; flex-direction: column; gap: 22px; }
+  .lp-photo { height: 460px; margin: 0 max(-80px, calc((1280px - 100vw) / 2)) 0 0; border-radius: 32px 0 0 32px; }
+  .lp-h1 { font-size: 56px; line-height: 60px; }
+  .lp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; align-items: start; }
+  .lp-hrow { grid-template-columns: 168px minmax(0, 1fr); padding: 12px; }
+  .lp-hrow .lp-ph { min-height: 140px; }
+  .lp-aside { padding: 28px; border-radius: 32px; position: sticky; top: 104px; }
+}
+@media (max-width: 1023px) { .lp-hero-copy { display: contents; } }

@@ -1,0 +1,20 @@
+/* Dotazník pre ubytovanie (import fáza 2). Builds on the review question cards (.rv-q). */
+.qn-cat { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; border: 0; }
+.qn-cat > legend { padding: 0; margin-bottom: 4px; font: 650 14px/18px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-secondary); }
+.qn-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
+.qn-opts.is-enum { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.qn-opt { position: relative; display: block; }
+.qn-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.qn-opt span { display: grid; place-items: center; min-height: 56px; padding: 8px 10px; box-sizing: border-box; border-radius: 18px; border: 1.5px solid var(--line); background: var(--canvas); color: var(--ink); font: 650 16px/20px var(--font-sans); text-align: center; transition: background-color .2s ease, border-color .2s ease; }
+.qn-opt input:checked + span { background: var(--smrek-soft); border-color: var(--smrek); }
+.qn-opt input:focus-visible + span { box-shadow: var(--focus-ring); }
+.qn-input { width: 100%; min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); font: 400 16px/24px var(--font-sans); }
+.qn-input::placeholder { color: var(--ink-secondary); }
+.qn-input:focus { outline: none; border-color: var(--smrek); box-shadow: var(--focus-ring); }
+.qn-note summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 500 15px/20px var(--font-sans); color: var(--ink-secondary); }
+.qn-note summary:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 8px; }
+.qn-confirm { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font: 400 16px/24px var(--font-sans); color: var(--ink); }
+.qn-confirm input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--smrek); }
+@media (prefers-reduced-motion: reduce) {
+  .qn-opt span { transition: none; }
+}

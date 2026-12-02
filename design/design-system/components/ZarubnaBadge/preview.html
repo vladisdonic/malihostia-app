@@ -1,0 +1,25 @@
+<!-- @dsCard group="Detský index" height=190 subtitle="Sklenený odznak na fotke hotela" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Odznak Zárubne</title>
+<style>
+  .b-wrap { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding: 16px; }
+  .b-photo { position: relative; height: 150px; border-radius: var(--radius-card); overflow: hidden; background: var(--sunken); }
+  .b-photo .mh-badge { position: absolute; left: 12px; bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="b-wrap" id="root"></div>
+<script>
+  var M = window.MaliHostia;
+  var items = [
+    { scene: 'tatry', label: 'Fotka: Tatry pri hoteli Kosodrevina', scores: { '0-2': 91, '3-6': 88, '7-12': 74, '13+': 58 }, band: '0-2' },
+    { scene: 'bazen', label: 'Fotka: večerný bazén v rezorte Kamzík Park', scores: { '0-2': 72, '3-6': 90, '7-12': 93, '13+': 81 }, band: '7-12' },
+    { scene: 'tatry', label: 'Fotka: Hotel Vodník', scores: {}, band: '0-2' }
+  ];
+  document.getElementById('root').innerHTML = items.map(function (it) {
+    return '<div class="b-photo">' + M.scene(it.scene, it.label) + M.ZarubnaBadge.html({ scores: it.scores, band: it.band }) + '</div>';
+  }).join('');
+</script>
+</body>
+</html>

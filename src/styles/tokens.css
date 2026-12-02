@@ -1,0 +1,164 @@
+/*
+ * Malí hostia – design tokens.
+ * Source of truth: design/design-system/tokens.css (generated from tokens.json).
+ * Values are copied 1:1; selectors are extended with the scoped theme classes
+ * `.mh-light` / `.mh-dark` so a subtree can force a theme (used by /dev/ui).
+ * Never hardcode hex colors outside this file.
+ */
+:root,
+.mh-light {
+  /* Fonts come from next/font (see src/app/fonts.ts); family names are hashed. */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-figtree), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", "Segoe Print", cursive;
+  --canvas: #fbf7f1;
+  --surface: #ffffff;
+  --sunken: #f3ede3;
+  --line: #e5dccf;
+  --ink: #1e2a2b;
+  --ink-secondary: #5b6765;
+  --smrek: #1f5c4a;
+  --on-smrek: #ffffff;
+  --smrek-soft: #dcebe3;
+  --marhula: #ee8f5b;
+  --on-marhula: #1e2a2b;
+  --marhula-ink: #a84b1b;
+  --vres: #6e4fae;
+  --on-vres: #ffffff;
+  --vres-soft: #eee7f8;
+  --overene: #2e7d4f;
+  --podla-hotela: #2f6aa8;
+  --od-rodicov: var(--marhula-ink);
+  --nezname: #8a9391;
+  --pozor: #8f5400;
+  --pozor-soft: #fbeed8;
+  --pupava: #c9506a;
+  --pupava-soft: #fbe3e7;
+  --slnko: #98700a;
+  --slnko-soft: #fbf0cf;
+  --obloha: #2f79ba;
+  --obloha-soft: #e1eef9;
+  --les: #4f7f4b;
+  --les-soft: #e3efdf;
+  --zarubna: #eadfcb;
+  --zarubna-grain: #d6c5a7;
+  --glass-tint: rgba(255, 251, 245, 0.76);
+  --glass-tint-strong: rgba(255, 251, 245, 0.88);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-solid: #f7f1e8;
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 30px -10px rgba(20, 26, 26, 0.28), 0 1px 2px rgba(20, 26, 26, 0.08);
+  --shadow-sheet: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 -12px 40px -12px rgba(20, 26, 26, 0.3);
+  --focus-ring: 0 0 0 2px #fbf7f1, 0 0 0 4px #1f5c4a;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-24: 96px;
+  --radius-chip: 10px;
+  --radius-input: 16px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
+  --radius-full: 9999px;
+  --glass-blur: 20px;
+  --glass-saturate: 180%;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #141a1a;
+    --surface: #1c2424;
+    --sunken: #0f1414;
+    --line: #2c3636;
+    --ink: #f1ece4;
+    --ink-secondary: #a9b3b0;
+    --smrek: #7cc3a6;
+    --on-smrek: #0f1f19;
+    --smrek-soft: #1d3a31;
+    --marhula: #f2a077;
+    --on-marhula: #1e2a2b;
+    --marhula-ink: #f2a077;
+    --vres: #b9a0ea;
+    --on-vres: #1b1230;
+    --vres-soft: #2e2445;
+    --overene: #79c79a;
+    --podla-hotela: #86b6e8;
+    --od-rodicov: var(--marhula-ink);
+    --nezname: #6c7775;
+    --pozor: #e8b35a;
+    --pozor-soft: #3a2c14;
+    --pupava: #f08da0;
+    --pupava-soft: #3a2228;
+    --slnko: #e9c04f;
+    --slnko-soft: #3a3118;
+    --obloha: #7db8ea;
+    --obloha-soft: #1c2e3f;
+    --les: #93c08c;
+    --les-soft: #22301f;
+    --zarubna: #3a3328;
+    --zarubna-grain: #4c4334;
+    --glass-tint: rgba(24, 31, 31, 0.76);
+    --glass-tint-strong: rgba(24, 31, 31, 0.88);
+    --glass-edge: rgba(255, 255, 255, 0.16);
+    --glass-solid: #1f2828;
+    --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+    --shadow-sheet: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 -16px 40px -10px rgba(0, 0, 0, 0.7);
+    --focus-ring: 0 0 0 2px #141a1a, 0 0 0 4px #7cc3a6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"],
+.mh-dark {
+  --canvas: #141a1a;
+  --surface: #1c2424;
+  --sunken: #0f1414;
+  --line: #2c3636;
+  --ink: #f1ece4;
+  --ink-secondary: #a9b3b0;
+  --smrek: #7cc3a6;
+  --on-smrek: #0f1f19;
+  --smrek-soft: #1d3a31;
+  --marhula: #f2a077;
+  --on-marhula: #1e2a2b;
+  --marhula-ink: #f2a077;
+  --vres: #b9a0ea;
+  --on-vres: #1b1230;
+  --vres-soft: #2e2445;
+  --overene: #79c79a;
+  --podla-hotela: #86b6e8;
+  --od-rodicov: var(--marhula-ink);
+  --nezname: #6c7775;
+  --pozor: #e8b35a;
+  --pozor-soft: #3a2c14;
+  --pupava: #f08da0;
+  --pupava-soft: #3a2228;
+  --slnko: #e9c04f;
+  --slnko-soft: #3a3118;
+  --obloha: #7db8ea;
+  --obloha-soft: #1c2e3f;
+  --les: #93c08c;
+  --les-soft: #22301f;
+  --zarubna: #3a3328;
+  --zarubna-grain: #4c4334;
+  --glass-tint: rgba(24, 31, 31, 0.76);
+  --glass-tint-strong: rgba(24, 31, 31, 0.88);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-solid: #1f2828;
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+  --shadow-sheet: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 -16px 40px -10px rgba(0, 0, 0, 0.7);
+  --focus-ring: 0 0 0 2px #141a1a, 0 0 0 4px #7cc3a6;
+  color-scheme: dark;
+}
+/* QA (Prompt 11): text on glass must pass AA over light and dark photos. */
+.mh-glass { --ink-secondary: #3f4a48; --smrek: #174a3b; --vres: #5a3f94; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mh-glass { --ink-secondary: #c9d1ce; --smrek: #8fd3b6; --vres: #d2c2f5; }
+}
+:root[data-theme="dark"] .mh-glass { --ink-secondary: #c9d1ce; --smrek: #8fd3b6; --vres: #d2c2f5; }
+/* Scoped themes win over the root theme (same specificity, later in source). */
+:root .mh-light .mh-glass { --ink-secondary: #3f4a48; --smrek: #174a3b; --vres: #5a3f94; }
+:root .mh-dark .mh-glass { --ink-secondary: #c9d1ce; --smrek: #8fd3b6; --vres: #d2c2f5; }

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Obsah" height=560 subtitle="Karta vo výsledkoch vyhľadávania" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Karta hotela</title>
+<style>.c-wrap { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); padding: 16px; align-items: start; }</style>
+</head>
+<body>
+<div class="c-wrap" id="root"></div>
+<script>
+  var M = window.MaliHostia;
+  var hotels = [
+    { name: 'Hotel Kosodrevina', place: 'Tatranská Lomnica · 4★', price: '129 €', scene: 'tatry',
+      scores: { '0-2': 91, '3-6': 88, '7-12': 74, '13+': 58 }, band: '0-2',
+      pros: ['Detský bazén 32 °C', 'Animátori po slovensky', 'Postieľka zdarma'],
+      warning: 'Tínedžeri sa môžu nudiť, chýba športové vyžitie.' },
+    { name: 'Rodinný rezort Kamzík Park', place: 'Liptovský Ján · 4★', price: '149 €', scene: 'bazen',
+      scores: { '0-2': 72, '3-6': 90, '7-12': 93, '13+': 81 }, band: '3-6',
+      pros: ['Aquapark s 3 toboganmi', 'Miniklub 3–12 rokov', 'Športová hala'],
+      warning: 'Bazén nemá plytkú časť pre batoľatá.' }
+  ];
+  document.getElementById('root').innerHTML = hotels.map(M.HotelCard.html).join('');
+</script>
+</body>
+</html>

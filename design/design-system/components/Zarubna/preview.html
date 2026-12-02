@@ -1,0 +1,24 @@
+<!-- @dsCard group="Detský index" height=420 subtitle="Veľký variant pre detail hotela" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Zárubňa</title>
+<style>
+  .z-wrap { display: grid; gap: 28px 32px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); padding: 20px 16px; }
+  .z-head { margin: 0 0 4px; font: 560 19px/24px var(--font-display); }
+  .z-sub { margin: 0 0 12px; font: 500 13px/18px var(--font-sans); color: var(--ink-secondary); }
+</style>
+</head>
+<body>
+<div class="z-wrap">
+  <section><h3 class="z-head">Hotel Kosodrevina</h3><p class="z-sub">Rodina s deťmi 1 a 4 roky</p><div id="z1"></div></section>
+  <section><h3 class="z-head">Chata Medvedík</h3><p class="z-sub">Zastropené skóre pre 0–2</p><div id="z2"></div></section>
+  <section><h3 class="z-head">Hotel Vodník</h3><p class="z-sub">Pokrytie údajov 35 %</p><div id="z3"></div></section>
+</div>
+<script>
+  var M = window.MaliHostia;
+  M.Zarubna.mount(document.getElementById('z1'), { scores: { '0-2': 91, '3-6': 88, '7-12': 74, '13+': 58 }, active: ['0-2', '3-6'] });
+  M.Zarubna.mount(document.getElementById('z2'), { scores: { '0-2': { score: 58, cappedBy: 'neoplotený bazén' }, '3-6': 82, '7-12': 79, '13+': 70 } });
+  M.Zarubna.mount(document.getElementById('z3'), { scores: { '0-2': null, '3-6': null, '7-12': null, '13+': null } });
+</script>
+</body>
+</html>

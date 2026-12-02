@@ -1,0 +1,24 @@
+<!-- @dsCard group="Ovládanie" height=120 subtitle="Vek každého dieťaťa, nie počet osôb" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Vekové chipy</title></head>
+<body>
+<div class="mh-pad">
+  <p class="mh-label">Kto cestuje</p>
+  <div class="mh-row" id="root"></div>
+</div>
+<script>
+  var M = window.MaliHostia;
+  var pressed = { '0-2': true, '3-6': true };
+  document.getElementById('root').innerHTML = M.BANDS.map(function (b) {
+    return '<button class="mh-age mh-band-' + b.token + '" type="button" aria-pressed="' + (pressed[b.id] ? 'true' : 'false') + '">' +
+      '<span class="mh-age-mark" aria-hidden="true"></span>' + b.label + ' <small>' + b.name.toLowerCase() + '</small></button>';
+  }).join('') + '<button class="mh-age mh-age-add" type="button">' + M.icon('plus', 18) + 'Pridať dieťa</button>';
+  document.getElementById('root').addEventListener('click', function (e) {
+    var btn = e.target.closest('.mh-age');
+    if (!btn || btn.classList.contains('mh-age-add')) return;
+    btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+</script>
+</body>
+</html>

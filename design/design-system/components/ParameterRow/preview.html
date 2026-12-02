@@ -1,0 +1,31 @@
+<!-- @dsCard group="Obsah" height=470 subtitle="Kategória so stavmi overenia a zámkom Premium" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Riadok parametra</title>
+<style>.p-wrap { padding: 16px; max-width: 560px; }</style>
+</head>
+<body>
+<div class="p-wrap">
+  <section class="mh-cat">
+    <div class="mh-cat-head">
+      <span class="mh-cat-icon" id="ic"></span>
+      <h3 class="mh-cat-title">Voda a bazén</h3>
+      <div class="mh-cat-score"><b>88</b><span>pre 3–6</span></div>
+    </div>
+    <ul class="mh-params" id="rows"></ul>
+  </section>
+</div>
+<script>
+  var M = window.MaliHostia;
+  document.getElementById('ic').innerHTML = M.icon('kacicka', 24);
+  var rows = [
+    { name: 'Detský bazén', value: 'Áno, 32 °C', status: 'overene', note: '3. 9. 2026' },
+    { name: 'Plytká časť pre batoľatá', value: 'Áno, 30 cm', status: 'overene', note: '3. 9. 2026' },
+    { name: 'Animácie pri bazéne', value: 'Denne 10–12 h', status: 'hotel' },
+    { name: 'Tobogan', value: 'Áno, od 6 rokov', status: 'rodicia', note: '4×' },
+    { name: 'Plavčík', value: 'Nevieme', status: 'nezname' }
+  ];
+  document.getElementById('rows').innerHTML = rows.map(M.ParameterRow.html).join('') + M.ParameterRow.locked(7);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Malí hostia</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 320px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 320px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 320px; }
+  .smrek { fill: var(--smrek); }
+  .marhula { fill: var(--marhula); }
+  .lath { fill: var(--zarubna); }
+  .tint { fill: var(--smrek-soft); }
+  .card { rx: var(--radius-card); }
+  .chip { rx: var(--radius-chip); }
+  .tick { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .words { position: absolute; left: var(--space-8); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-size: 104px; line-height: .95; font-weight: 560; letter-spacing: -.025em; font-variation-settings: "opsz" 144; color: var(--ink); }
+  .tag { margin: var(--space-3) 0 0 4px; font-size: 14px; line-height: 20px; color: var(--ink-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 320" width="480" height="320">
+<!--
+  blocks      smrek 168×280 slab bled off the top (the brand, largest) · zarubna lath 48×344 bled top and bottom · marhula disc 96 · smrek-soft 200×104 bled off the right and bottom as relief (≈38% of 960×320)
+  arrangement one tall smrek slab, the door-frame lath beside it, the sun-disc satellite top right, the tint block tucked under the ticks
+  pattern     four graphite pencil ticks in ink crossing the lath at unequal lengths: the literal Zárubňa motif ("rysky na zárubni, kde rodičia značia rast detí"), the one thing only this brand has
+  scales      gutters space-6 (24); tick pitch space-14 (56); corners radius-card (24) on slab and tint, radius-chip (10) on the lath, disc rx = half its side
+-->
+<rect class="smrek card" x="16" y="-24" width="168" height="280" rx="24"/>
+<rect class="lath chip" x="208" y="-12" width="48" height="344" rx="10"/>
+<rect class="marhula" x="368" y="24" width="96" height="96" rx="48"/>
+<rect class="tint card" x="296" y="236" width="200" height="104" rx="24"/>
+<path class="tick" d="M198 60Q262 57 326 61"/>
+<path class="tick" d="M198 116Q278 113 354 117"/>
+<path class="tick" d="M198 172Q308 169 418 173"/>
+<path class="tick" d="M198 228Q322 225 448 229"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Malí<br>hostia</h1>
+<p class="tag">Hotely, kde sú deti vítané. Skóre pre každý vek dieťaťa.</p>
+</div>
+</div>
+</body>
+</html>

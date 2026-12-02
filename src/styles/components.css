@@ -1,0 +1,160 @@
+/*
+ * Malí hostia – component styles, ported from design/design-system/components/bundle.css.
+ * Demo stages and the icon sheet are left out; positioning of the search
+ * capsule and tab bar is done by the layout components.
+ */
+.mh-icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mh-icon .mh-icon-dot { fill: currentColor; stroke: none; }
+/* ---------- Buttons ---------- */
+.mh-btn {
+  font: 600 16px/1 var(--font-sans); height: 48px; padding: 0 22px; border-radius: var(--radius-full);
+  border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  cursor: pointer; background: var(--surface); color: var(--ink); white-space: nowrap;
+  transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), background-color .2s ease;
+}
+.mh-btn:active { transform: scale(.96); }
+.mh-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.mh-btn-primary { background: var(--smrek); color: var(--on-smrek); }
+.mh-btn-secondary { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.mh-btn-ghost { background: transparent; color: var(--smrek); padding: 0 12px; }
+.mh-btn-premium { background: var(--vres); color: var(--on-vres); }
+.mh-btn-booking { background: var(--marhula); color: var(--on-marhula); }
+.mh-btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+.mh-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* ---------- Age chips (a pencil tick echoes the Zárubňa) ---------- */
+.mh-band-pupava { --band: var(--pupava); --band-soft: var(--pupava-soft); }
+.mh-band-slnko { --band: var(--slnko); --band-soft: var(--slnko-soft); }
+.mh-band-obloha { --band: var(--obloha); --band-soft: var(--obloha-soft); }
+.mh-band-les { --band: var(--les); --band-soft: var(--les-soft); }
+.mh-age {
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 12px;
+  border-radius: var(--radius-full); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 15px/1 var(--font-sans); cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, transform .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+.mh-age:active { transform: scale(.96); }
+.mh-age:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.mh-age-mark { width: 20px; height: 5px; border-radius: 3px; background: var(--band); transform: rotate(-4deg); }
+.mh-age small { font-weight: 500; color: var(--ink-secondary); font-size: 13px; }
+.mh-age[aria-pressed="true"] { background: var(--band-soft); border-color: var(--band); }
+.mh-age-add { border-style: dashed; color: var(--ink-secondary); }
+
+/* ---------- Filter chips ---------- */
+.mh-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+  border-radius: var(--radius-full); border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 15px/1 var(--font-sans); cursor: pointer;
+}
+.mh-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.mh-chip[aria-pressed="true"] { background: var(--smrek-soft); border-color: var(--smrek); font-weight: 600; }
+.mh-chip[aria-pressed="true"] .mh-icon { color: var(--smrek); }
+.mh-chip-locked { background: var(--vres-soft); border-color: transparent; }
+.mh-chip-locked .mh-icon { color: var(--vres); }
+.mh-chip-tag { font: 700 11px/1 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--vres); }
+.mh-chip-all { font-weight: 600; }
+.mh-chip-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-full); background: var(--smrek); color: var(--on-smrek); font: 700 12px/20px var(--font-sans); text-align: center; }
+
+/* ---------- Zárubňa ---------- */
+.mh-z { display: block; width: 100%; max-width: 420px; height: auto; overflow: visible; }
+.mh-z-lath { fill: var(--zarubna); }
+.mh-z-grain { fill: none; stroke: var(--zarubna-grain); stroke-width: 1.2; stroke-linecap: round; }
+.mh-z-age { font: 600 19px var(--font-hand); fill: var(--ink); }
+.mh-z-tick { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+.mh-z-ghost { stroke-width: 1.4; opacity: .5; }
+.mh-z-pupava { stroke: var(--pupava); }
+.mh-z-slnko { stroke: var(--slnko); }
+.mh-z-obloha { stroke: var(--obloha); }
+.mh-z-les { stroke: var(--les); }
+.mh-z-unknown { fill: none; stroke: var(--nezname); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+.mh-z-num { font: 700 26px var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; fill: var(--ink); }
+.mh-z-verdict { font: 500 13.5px var(--font-sans); fill: var(--ink-secondary); }
+.mh-z-you { font-weight: 700; fill: var(--smrek); }
+.mh-z-cap { font-weight: 650; fill: var(--pozor); }
+.mh-z-low { font: 600 14px var(--font-sans); fill: var(--ink-secondary); }
+.mh-z-dim .mh-z-tick { opacity: .38; }
+.mh-z-dim .mh-z-ghost { opacity: .2; }
+.mh-z-dim .mh-z-num { fill: var(--ink-secondary); font-weight: 600; }
+.mh-z-anim .mh-z-tick { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: mh-draw .9s cubic-bezier(.2, .8, .2, 1) forwards; }
+.mh-z-anim .mh-z-num, .mh-z-anim .mh-z-verdict { opacity: 0; animation: mh-fade .45s ease-out forwards; }
+@keyframes mh-draw { to { stroke-dashoffset: 0; } }
+@keyframes mh-fade { to { opacity: 1; } }
+
+/* ---------- Zárubňa badge ---------- */
+.mh-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: var(--radius-full); color: var(--ink); }
+.mh-badge-bars { display: block; }
+.mh-f-pupava { fill: var(--pupava); }
+.mh-f-slnko { fill: var(--slnko); }
+.mh-f-obloha { fill: var(--obloha); }
+.mh-f-les { fill: var(--les); }
+.mh-f-nezname { fill: var(--nezname); }
+.mh-badge-num { font: 700 22px/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.mh-badge-lbl { font: 600 11px/12px var(--font-sans); color: var(--ink-secondary); }
+.mh-badge-low { font: 600 13px/1 var(--font-sans); color: var(--ink); }
+
+/* ---------- Hotel card (solid surface, glass only on the photo) ---------- */
+.mh-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }
+.mh-card-photo { position: relative; aspect-ratio: 4 / 3; background: var(--sunken); max-width: 100%; }
+.mh-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mh-card-badge { position: absolute; left: 12px; bottom: 12px; }
+.mh-iconbtn { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: var(--radius-full); display: grid; place-items: center; color: var(--ink); cursor: pointer; padding: 0; }
+.mh-iconbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.mh-card-body { padding: var(--space-4) var(--space-4) 18px; display: flex; flex-direction: column; gap: var(--space-3); }
+.mh-card-title { margin: 0; font: 560 21px/26px var(--font-display); font-variation-settings: "opsz" 24; letter-spacing: -.01em; text-wrap: balance; }
+.mh-card-meta { margin: 2px 0 0; font: 500 14px/20px var(--font-sans); color: var(--ink-secondary); }
+.mh-card-pros { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mh-card-pros li { display: flex; gap: 8px; align-items: flex-start; font: 400 15px/21px var(--font-sans); }
+.mh-card-pros .mh-icon { color: var(--smrek); margin-top: 1px; }
+.mh-card-warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 10px; border-radius: 12px; background: var(--pozor-soft); font: 500 14px/20px var(--font-sans); color: var(--ink); }
+.mh-card-warn .mh-icon { color: var(--pozor); margin-top: 1px; }
+.mh-card-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); margin-top: auto; }
+.mh-card-price { font: 400 14px/20px var(--font-sans); color: var(--ink-secondary); }
+.mh-card-price strong { font: 650 19px/1 var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.mh-compare { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font: 500 14px/1 var(--font-sans); color: var(--ink); cursor: pointer; }
+.mh-compare input { accent-color: var(--smrek); width: 18px; height: 18px; margin: 0; }
+
+/* ---------- Category + parameter rows ---------- */
+.mh-cat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.mh-cat-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); }
+.mh-cat-icon { width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--sunken); display: grid; place-items: center; color: var(--smrek); flex: none; }
+.mh-cat-title { margin: 0; font: 650 19px/24px var(--font-sans); flex: 1; }
+.mh-cat-score { text-align: right; }
+.mh-cat-score b { display: block; font: 700 24px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.mh-cat-score span { font: 500 12px/16px var(--font-sans); color: var(--ink-secondary); }
+.mh-params { list-style: none; margin: 0; padding: 0 var(--space-4); }
+.mh-param { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.mh-param-name { font: 500 15px/21px var(--font-sans); }
+.mh-param-val { font: 600 15px/21px var(--font-sans); text-align: right; }
+.mh-param-val-unknown { color: var(--ink-secondary); font-weight: 500; }
+.mh-verif { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; font: 500 13px/18px var(--font-sans); color: var(--ink-secondary); }
+.mh-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; flex: none; }
+.mh-dot-overene { background: var(--overene); }
+.mh-dot-hotel { border: 2px solid var(--podla-hotela); }
+.mh-dot-rodicia { border: 2px solid var(--od-rodicov); background: linear-gradient(90deg, var(--od-rodicov) 50%, transparent 50%); }
+.mh-dot-mapa { border: 2px dotted var(--overene); }
+.mh-dot-nezname { border: 1.5px dashed var(--nezname); }
+.mh-lock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0 calc(-1 * var(--space-4)); padding: 14px var(--space-4); background: var(--vres-soft); border-top: 1px solid var(--line); }
+.mh-lock-icon { color: var(--vres); display: grid; }
+.mh-lock-lines { display: grid; gap: 5px; width: 56px; }
+.mh-lock-lines i { display: block; height: 5px; border-radius: 3px; background: var(--vres); opacity: .28; }
+.mh-lock-lines i:nth-child(2) { width: 80%; }
+.mh-lock-lines i:nth-child(3) { width: 60%; }
+.mh-lock-text { flex: 1; min-width: 150px; font: 600 14px/20px var(--font-sans); }
+
+/* ---------- Glass navigation ---------- */
+.mh-search { display: flex; align-items: center; padding: 5px 5px 5px 6px; border-radius: var(--radius-full); }
+.mh-search-seg { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 3px 10px; background: none; border: 0; border-left: 1px solid var(--line); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.mh-search-seg:first-child { border-left: 0; }
+.mh-search-k { font: 700 10.5px/13px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-secondary); }
+.mh-search-v { font: 600 14px/18px var(--font-sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mh-search-go { flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--smrek); color: var(--on-smrek); display: grid; place-items: center; }
+.mh-tabbar { display: flex; gap: 2px; padding: 5px; border-radius: var(--radius-sheet); }
+.mh-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 5px; border-radius: 22px; font: 600 11px/14px var(--font-sans); color: var(--ink-secondary); text-decoration: none; }
+.mh-tab.is-active { color: var(--smrek); background: var(--glass-edge); }
+.mh-tab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-z-anim .mh-z-tick { animation: none; stroke-dashoffset: 0; }
+  .mh-z-anim .mh-z-num, .mh-z-anim .mh-z-verdict { animation: none; opacity: 1; }
+  .mh-btn, .mh-age { transition: none; }
+}

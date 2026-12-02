@@ -1,0 +1,38 @@
+{
+  "version": 0.6,
+  "generator": "fixture: fictional places, simplified square boundaries",
+  "elements": [
+    {
+      "type": "relation", "id": 1, "tags": { "boundary": "administrative", "admin_level": "6", "name": "okres Liptovský Mikuláš" },
+      "members": [
+        { "type": "way", "ref": 11, "role": "outer", "geometry": [{ "lat": 49.0, "lon": 19.4 }, { "lat": 49.0, "lon": 20.0 }, { "lat": 49.3, "lon": 20.0 }] },
+        { "type": "way", "ref": 12, "role": "outer", "geometry": [{ "lat": 49.3, "lon": 20.0 }, { "lat": 49.3, "lon": 19.4 }, { "lat": 49.0, "lon": 19.4 }] }
+      ]
+    },
+    {
+      "type": "relation", "id": 2, "tags": { "boundary": "administrative", "admin_level": "6", "name": "okres Ružomberok" },
+      "members": [
+        { "type": "way", "ref": 21, "role": "outer", "geometry": [{ "lat": 49.0, "lon": 19.0 }, { "lat": 49.0, "lon": 19.4 }, { "lat": 49.3, "lon": 19.4 }, { "lat": 49.3, "lon": 19.0 }, { "lat": 49.0, "lon": 19.0 }] }
+      ]
+    },
+    {
+      "type": "relation", "id": 3, "tags": { "boundary": "administrative", "admin_level": "6", "name": "okres Poprad" },
+      "members": [
+        { "type": "way", "ref": 31, "role": "outer", "geometry": [{ "lat": 49.0, "lon": 20.0 }, { "lat": 49.0, "lon": 20.4 }, { "lat": 49.3, "lon": 20.4 }, { "lat": 49.3, "lon": 20.0 }, { "lat": 49.0, "lon": 20.0 }] }
+      ]
+    },
+    {
+      "type": "relation", "id": 4, "tags": { "boundary": "administrative", "admin_level": "8", "name": "Testovská Lehota" },
+      "members": [
+        { "type": "way", "ref": 41, "role": "outer", "geometry": [{ "lat": 49.05, "lon": 19.5 }, { "lat": 49.05, "lon": 19.7 }, { "lat": 49.15, "lon": 19.7 }, { "lat": 49.15, "lon": 19.5 }, { "lat": 49.05, "lon": 19.5 }] }
+      ]
+    },
+    { "type": "node", "id": 101, "lat": 49.1, "lon": 19.6, "tags": { "tourism": "guest_house", "name": "Penzión Pod Testovou Lipou", "website": "www.testova-lipa.test" } },
+    { "type": "way", "id": 102, "center": { "lat": 49.1005, "lon": 19.6 }, "tags": { "tourism": "guest_house", "name": "Pod Testovou Lipou", "addr:city": "Testovská Lehota", "phone": "+421 900 000 001" } },
+    { "type": "node", "id": 103, "lat": 49.2, "lon": 19.2, "tags": { "tourism": "hotel", "name": "Hotel Fiktívny Vrch", "stars": "4", "addr:city": "Fiktívna Ves" } },
+    { "type": "node", "id": 104, "lat": 49.25, "lon": 19.9, "tags": { "tourism": "chalet", "name": "Chata Vymyslená" } },
+    { "type": "node", "id": 105, "lat": 49.1, "lon": 20.2, "tags": { "tourism": "hotel", "name": "Hotel v inom okrese" } },
+    { "type": "node", "id": 106, "lat": 49.1, "lon": 19.55, "tags": { "tourism": "hostel", "name": "Hostel Nezaujímavý" } },
+    { "type": "node", "id": 107, "lat": 49.11, "lon": 19.51, "tags": { "tourism": "hotel" } }
+  ]
+}

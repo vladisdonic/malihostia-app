@@ -1,0 +1,23 @@
+<!-- @dsCard group="Ovládanie" height=150 -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Tlačidlá</title></head>
+<body>
+<div class="mh-pad" style="display:grid;gap:14px">
+  <div class="mh-row" id="r1"></div>
+  <div class="mh-row" id="r2"></div>
+</div>
+<script>
+  var M = window.MaliHostia;
+  document.getElementById('r1').innerHTML =
+    '<button class="mh-btn mh-btn-primary" type="button">' + M.icon('hladat', 20) + 'Hľadať</button>' +
+    '<button class="mh-btn mh-btn-booking" type="button">Pozrieť dostupnosť' + M.icon('externy', 18) + '</button>' +
+    '<button class="mh-btn mh-btn-premium" type="button">' + M.icon('zamok', 18) + 'Získať Premium</button>';
+  document.getElementById('r2').innerHTML =
+    '<button class="mh-btn mh-btn-secondary" type="button">' + M.icon('srdce', 18) + 'Uložiť do zoznamu</button>' +
+    '<button class="mh-btn mh-btn-ghost" type="button">Zrušiť</button>' +
+    '<button class="mh-btn mh-btn-primary mh-btn-sm" type="button">Použiť filtre</button>' +
+    '<button class="mh-btn mh-btn-primary" type="button" disabled>Hľadať</button>';
+</script>
+</body>
+</html>

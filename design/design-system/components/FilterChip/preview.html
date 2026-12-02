@@ -1,0 +1,19 @@
+<!-- @dsCard group="Ovládanie" height=120 subtitle="Základné filtre zadarmo, pokročilé v Premium" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Filtre</title></head>
+<body>
+<div class="mh-pad"><div class="mh-row" id="root"></div></div>
+<script>
+  var M = window.MaliHostia;
+  function chip(label, on) {
+    return '<button class="mh-chip" type="button" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? M.icon('check', 16) : '') + label + '</button>';
+  }
+  document.getElementById('root').innerHTML =
+    '<button class="mh-chip mh-chip-all" type="button">' + M.icon('filtre', 18) + 'Všetky filtre<span class="mh-chip-count">2</span></button>' +
+    chip('Bazén', true) + chip('Animátori', true) + chip('Detské menu') + chip('Rodinná izba') + chip('Rekreačný poukaz') +
+    '<button class="mh-chip mh-chip-locked" type="button">' + M.icon('zamok', 16) + 'Bazén aspoň 30 °C <span class="mh-chip-tag">Premium</span></button>' +
+    '<button class="mh-chip mh-chip-locked" type="button">' + M.icon('zamok', 16) + 'Animátori po slovensky <span class="mh-chip-tag">Premium</span></button>';
+</script>
+</body>
+</html>

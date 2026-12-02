@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/components.css" layer(components);
+@import "../styles/screens/base.css" layer(components);
+@import "../styles/screens/search.css" layer(components);
+@import "../styles/screens/home.css" layer(components);
+@import "../styles/screens/results.css" layer(components);
+@import "../styles/screens/detail.css" layer(components);
+@import "../styles/screens/region.css" layer(components);
+@import "../styles/screens/method.css" layer(components);
+@import "../styles/screens/auth.css" layer(components);
+@import "../styles/screens/premium.css" layer(components);
+@import "../styles/screens/admin.css" layer(components);
+@import "../styles/screens/review.css" layer(components);
+@import "../styles/screens/questionnaire.css" layer(components);
+@import "../styles/screens/hotelier.css" layer(components);
+
+/*
+ * Tailwind is restricted to the design-system tokens: the default palette and
+ * font stacks are cleared so `bg-white`, `text-gray-500` etc. do not exist.
+ * Spacing uses Tailwind's default 4px base, which matches `--space-*` 1:1
+ * (p-4 = space-4 = 16px, p-14 = 56px, p-24 = 96px).
+ */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-smrek: var(--smrek);
+  --color-on-smrek: var(--on-smrek);
+  --color-smrek-soft: var(--smrek-soft);
+  --color-marhula: var(--marhula);
+  --color-on-marhula: var(--on-marhula);
+  --color-marhula-ink: var(--marhula-ink);
+  --color-vres: var(--vres);
+  --color-on-vres: var(--on-vres);
+  --color-vres-soft: var(--vres-soft);
+  --color-overene: var(--overene);
+  --color-podla-hotela: var(--podla-hotela);
+  --color-od-rodicov: var(--od-rodicov);
+  --color-nezname: var(--nezname);
+  --color-pozor: var(--pozor);
+  --color-pozor-soft: var(--pozor-soft);
+  --color-pupava: var(--pupava);
+  --color-pupava-soft: var(--pupava-soft);
+  --color-slnko: var(--slnko);
+  --color-slnko-soft: var(--slnko-soft);
+  --color-obloha: var(--obloha);
+  --color-obloha-soft: var(--obloha-soft);
+  --color-les: var(--les);
+  --color-les-soft: var(--les-soft);
+  --color-zarubna: var(--zarubna);
+  --color-zarubna-grain: var(--zarubna-grain);
+  --color-glass-solid: var(--glass-solid);
+
+  --font-*: initial;
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-figtree), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", "Segoe Print", cursive;
+}
+
+/* Non-themed scalars; values must equal tokens.css. */
+@theme {
+  --radius-chip: 10px;
+  --radius-input: 16px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
+
+  --breakpoint-desktop: 1024px;
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  @media (min-width: 1024px) {
+    body {
+      font-size: 17px;
+      line-height: 26px;
+    }
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Typography (tokens.json → type) ---------- */
+@layer components {
+  .mh-display {
+    font: 560 40px/44px var(--font-display);
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .mh-h1 {
+    font: 560 32px/38px var(--font-display);
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .mh-h2 {
+    font: 540 28px/34px var(--font-display);
+    font-variation-settings: "opsz" 48;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .mh-title-card {
+    font: 560 21px/26px var(--font-display);
+    font-variation-settings: "opsz" 24;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .mh-h3 {
+    font: 650 19px/24px var(--font-sans);
+  }
+  .mh-body {
+    font: 400 16px/24px var(--font-sans);
+  }
+  .mh-body-strong {
+    font: 600 16px/24px var(--font-sans);
+  }
+  .mh-small {
+    font: 500 14px/20px var(--font-sans);
+  }
+  .mh-caption {
+    font: 600 12px/16px var(--font-sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mh-score {
+    font: 700 44px/44px var(--font-sans);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .mh-hand {
+    font: 600 22px/24px var(--font-hand);
+  }
+  @media (min-width: 1024px) {
+    .mh-display {
+      font-size: 56px;
+      line-height: 60px;
+    }
+    .mh-h1 {
+      font-size: 40px;
+      line-height: 46px;
+    }
+    .mh-body {
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .mh-body-strong {
+      font-size: 17px;
+      line-height: 26px;
+    }
+  }
+
+  /* ---------- Liquid Glass (navigation and control layer only) ---------- */
+  .mh-glass {
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--shadow-glass);
+    color: var(--ink);
+  }
+  .mh-glass-strong {
+    background: var(--glass-tint-strong);
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .mh-glass {
+      background: var(--glass-solid);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .mh-glass {
+      background: var(--glass-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  .mh-reduced .mh-glass {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Reduced motion: animations end immediately in their final state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

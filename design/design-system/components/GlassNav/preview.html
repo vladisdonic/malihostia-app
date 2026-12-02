@@ -1,0 +1,23 @@
+<!-- @dsCard group="Liquid Glass" height=380 subtitle="Vyhľadávanie a tab bar nad rôznymi pozadiami" -->
+<!doctype html>
+<html lang="sk">
+<head><meta charset="utf-8"><title>Sklenená navigácia</title>
+<style>.g-wrap { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); padding: 16px; }</style>
+</head>
+<body>
+<div class="g-wrap" id="root"></div>
+<script>
+  var M = window.MaliHostia;
+  function stage(bg, strong, caption, active) {
+    return '<figure style="margin:0"><div class="mh-stage">' + bg +
+      M.GlassNav.search({ strong: strong }) + M.GlassNav.tabBar(active, false) +
+      '</div><figcaption class="mh-caption">' + caption + '</figcaption></figure>';
+  }
+  var fill = '<div class="mh-stage-fill" aria-hidden="true"><div></div><div></div><div></div><div></div></div>';
+  document.getElementById('root').innerHTML =
+    stage(M.scene('tatry', 'Fotka: Tatry'), true, 'Nad svetlou fotkou: glass-tint-strong pod textom', 'objavuj') +
+    stage(M.scene('bazen', 'Fotka: večerný bazén'), true, 'Nad tmavou fotkou: rovnaký materiál, text drží AA', 'hladat') +
+    stage(fill, false, 'Nad obsahom stránky: bežný glass-tint', 'zoznamy');
+</script>
+</body>
+</html>
