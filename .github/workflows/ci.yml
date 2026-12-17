@@ -41,7 +41,7 @@ jobs:
       - run: npm ci
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.121.0
       # Same Postgres image as local development (older images segfault on
       # function permission errors).
       - name: Pin Postgres image
@@ -67,7 +67,7 @@ jobs:
       - run: npm ci
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.121.0
       - name: Start Supabase for the catalogue
         run: |
           mkdir -p supabase/.temp && printf '17.6.1.177' > supabase/.temp/postgres-version && printf 'v1.77.5' > supabase/.temp/storage-version
